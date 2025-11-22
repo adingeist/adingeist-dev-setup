@@ -1,0 +1,62 @@
+# ==============================================
+# Nerd Font Glyph Reference
+# Folder Icon:  (U+F07B)
+# Git Branch Icon:  (U+F418)
+# Powerline Left:  (U+E0B6)
+# Powerline Right:  (U+E0B0)
+# Renamed: » (U+00BB)
+# Conflicted: ≠ (U+2260)
+# Stashed: ⍟ (U+235F)
+# Ahead: ⇡ (U+21E1)
+# Behind: ⇣ (U+21E3)
+# Diverged: ⇕ (U+21D5)
+# Prompt Success: ❯ (U+276F)
+# Prompt Vim Normal Mode: ❮ (U+276E)
+# Python Icon:  (U+E73C)
+# Node.js Icon:  (U+F898)
+# ==============================================
+# === General ===
+add_newline = true
+
+format = """
+[](fg:#3366CC)$directory$custom
+$character """
+
+# === Directory block (middle blue pill) ===
+[directory]
+style = "fg:#FFFFFF bg:#3366CC"
+format = "[  $path ](fg:#FFFFFF bg:#3366CC)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[custom.git_clean]
+command = "bash ~/.config/starship-git-segment.sh"
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && test -z \"$(git status --porcelain)\""
+shell = "bash"
+format = '[](fg:#3366CC bg:#0DBC79)[ $output](fg:#000000 bg:#0DBC79)[](fg:#0DBC79)'
+
+[custom.git_dirty]
+command = "bash ~/.config/starship-git-segment.sh"
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && test -n \"$(git status --porcelain)\""
+shell = "bash"
+format = '[](fg:#3366CC bg:#D7BA00)[ $output](fg:#000000 bg:#D7BA00)[](fg:#D7BA00)'
+
+[custom.git_none]
+when = "! git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+shell = "bash"
+format = '[](fg:#3366CC)'
+
+# === Prompt character (second line) ===
+[character]
+success_symbol = "[❯](bold fg:#4EC9B0)"
+error_symbol = "[❯](bold fg:#F44747)"
+vicmd_symbol = "[❮](bold fg:#DCDCAA)"
+
+# === Optional: Node & Python versions (configured but not in main line) ===
+[nodejs]
+format = " [ $version]($style)"
+style = "fg:#4EC9B0"
+
+[python]
+format = " [ $version]($style)"
+style = "fg:#DCDCAA"
